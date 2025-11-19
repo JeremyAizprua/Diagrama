@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitectura de TI – Banco General Panamá</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      /* Fondo con gradiente más suave y moderno */
+      background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo-container {
+      text-align: center;
+      margin: 40px 0 50px 0;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .logo-container img {
+      width: 200px;
+      height: auto;
+      filter: drop-shadow(0 6px 20px rgba(0, 61, 122, 0.2));
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Título y subtítulo con mejor jerarquía visual */
+    .page-title {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #003D7A 0%, #0066cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      letter-spacing: -1px;
+      animation: fadeInUp 0.8s ease 0.2s backwards;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #64748b;
+      margin-bottom: 60px;
+      font-weight: 500;
+      animation: fadeInUp 0.8s ease 0.3s backwards;
+    }
+
+    /* Tarjetas con diseño más premium y sombras mejoradas */
+    .card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+      margin-bottom: 40px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 61, 122, 0.06);
+      animation: fadeInUp 0.7s ease backwards;
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-color), var(--accent-color-light));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+  .card:nth-of-type(1) { animation-delay: 0.1s; }
+  .card:nth-of-type(2) { animation-delay: 0.15s; }
+  .card:nth-of-type(3) { animation-delay: 0.2s; }
+  .card:nth-of-type(4) { animation-delay: 0.25s; }
+  .card:nth-of-type(5) { animation-delay: 0.3s; }
+  .card:nth-of-type(6) { animation-delay: 0.35s; }
+
+    /* Header con mejor espaciado y diseño de icono más grande */
+    .card-header {
+      padding: 32px 36px;
+      background: linear-gradient(135deg, rgba(0, 61, 122, 0.02) 0%, rgba(0, 61, 122, 0.01) 100%);
+      border-bottom: 1px solid rgba(0, 61, 122, 0.05);
+    }
+
+    .card-header-title {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 0;
+      letter-spacing: -0.3px;
+    }
+
+    /* Iconos con gradientes y sombras más pronunciadas */
+    .header-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--accent-color), var(--accent-color-light));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px var(--icon-shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .header-icon {
+      transform: rotate(5deg) scale(1.1);
+    }
+
+    .header-icon .material-icons-round {
+      font-size: 30px;
+      color: white;
+    }
+
+    .card-content {
+      padding: 28px 36px 36px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Tags con mejor diseño, bordes y efectos hover mejorados */
+    .tag {
+      font-size: 1rem;
+      padding: 14px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      border: 2px solid transparent;
+      cursor: default;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tag:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px var(--tag-shadow);
+      border-color: var(--tag-border);
+      background: var(--tag-hover-bg);
+    }
+
+    .tag .material-icons-round {
+      font-size: 22px;
+      color: var(--tag-icon-color);
+    }
+
+    /* Colores más vibrantes y diferenciados para cada capa */
+    
+    /* Capa 1 - Usuarios (Azul brillante) */
+    .card:nth-of-type(1) {
+      --accent-color: #2563eb;
+      --accent-color-light: #3b82f6;
+      --icon-shadow: rgba(37, 99, 235, 0.35);
+      --tag-bg: #eff6ff;
+      --tag-hover-bg: #dbeafe;
+      --tag-color: #1e40af;
+      --tag-icon-color: #2563eb;
+      --tag-shadow: rgba(37, 99, 235, 0.25);
+      --tag-border: #60a5fa;
+    }
+
+    /* Capa 2 - Aplicaciones (Morado vibrante) */
+    .card:nth-of-type(2) {
+      --accent-color: #7c3aed;
+      --accent-color-light: #8b5cf6;
+      --icon-shadow: rgba(124, 58, 237, 0.35);
+      --tag-bg: #f5f3ff;
+      --tag-hover-bg: #ede9fe;
+      --tag-color: #6d28d9;
+      --tag-icon-color: #7c3aed;
+      --tag-shadow: rgba(124, 58, 237, 0.25);
+      --tag-border: #a78bfa;
+    }
+
+    /* Capa 3 - Servicios (Cyan brillante) */
+    .card:nth-of-type(3) {
+      --accent-color: #0891b2;
+      --accent-color-light: #06b6d4;
+      --icon-shadow: rgba(8, 145, 178, 0.35);
+      --tag-bg: #ecfeff;
+      --tag-hover-bg: #cffafe;
+      --tag-color: #0e7490;
+      --tag-icon-color: #0891b2;
+      --tag-shadow: rgba(8, 145, 178, 0.25);
+      --tag-border: #22d3ee;
+    }
+
+    /* Capa 4 - Infraestructura On-Premise (Naranja cálido) */
+    .card:nth-of-type(4) {
+      --accent-color: #ea580c;
+      --accent-color-light: #f97316;
+      --icon-shadow: rgba(234, 88, 12, 0.35);
+      --tag-bg: #fff7ed;
+      --tag-hover-bg: #ffedd5;
+      --tag-color: #c2410c;
+      --tag-icon-color: #ea580c;
+      --tag-shadow: rgba(234, 88, 12, 0.25);
+      --tag-border: #fb923c;
+    }
+
+    /* Aplicar degradado en la cabecera a todas las tarjetas (similar al de 5 y 6) */
+    .card:nth-of-type(1) .card-header {
+      background: linear-gradient(135deg, rgba(37,99,235,0.08) 0%, rgba(59,130,246,0.04) 100%);
+      border-bottom-color: rgba(37,99,235,0.08);
+    }
+
+    .card:nth-of-type(2) .card-header {
+      background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, rgba(139,92,246,0.04) 100%);
+      border-bottom-color: rgba(124,58,237,0.08);
+    }
+
+    .card:nth-of-type(3) .card-header {
+      background: linear-gradient(135deg, rgba(8,145,178,0.08) 0%, rgba(6,182,212,0.04) 100%);
+      border-bottom-color: rgba(8,145,178,0.08);
+    }
+
+    .card:nth-of-type(4) .card-header {
+      background: linear-gradient(135deg, rgba(234,88,12,0.08) 0%, rgba(249,115,22,0.04) 100%);
+      border-bottom-color: rgba(234,88,12,0.08);
+    }
+
+    /* Capa 5 - Nube (Verde esmeralda) */
+    .card:nth-of-type(5) {
+      --accent-color: #059669;
+      --accent-color-light: #10b981;
+      --icon-shadow: rgba(5, 150, 105, 0.35);
+      --tag-bg: #ecfdf5;
+      --tag-hover-bg: #d1fae5;
+      --tag-color: #047857;
+      --tag-icon-color: #059669;
+      --tag-shadow: rgba(5, 150, 105, 0.25);
+      --tag-border: #34d399;
+    }
+
+    /* Capa 6 - Seguridad (Rojo intenso) */
+    .card:nth-of-type(6) {
+      --accent-color: #dc2626;
+      --accent-color-light: #ef4444;
+      --icon-shadow: rgba(220, 38, 38, 0.35);
+      --tag-bg: #fef2f2;
+      --tag-hover-bg: #fee2e2;
+      --tag-color: #b91c1c;
+      --tag-icon-color: #dc2626;
+      --tag-shadow: rgba(220, 38, 38, 0.25);
+      --tag-border: #f87171;
+    }
+
+    /* Resaltar visualmente las 2 últimas capas: cabecera ligeramente tintada y sombra con el color de acento */
+    .card:nth-of-type(5) .card-header {
+      background: linear-gradient(135deg, rgba(5,150,105,0.06) 0%, rgba(16,185,129,0.03) 100%);
+      border-bottom-color: rgba(5,150,105,0.08);
+    }
+    .card:nth-of-type(5) {
+      box-shadow: 0 16px 70px rgba(5,150,105,0.06);
+    }
+
+    .card:nth-of-type(6) .card-header {
+      background: linear-gradient(135deg, rgba(220,38,38,0.06) 0%, rgba(239,68,68,0.03) 100%);
+      border-bottom-color: rgba(220,38,38,0.08);
+    }
+    .card:nth-of-type(6) {
+      box-shadow: 0 16px 70px rgba(220,38,38,0.06);
+    }
+
+    /* Animaciones más suaves y naturales */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive mejorado para tablets y móviles */
+    @media (max-width: 1024px) {
+      .page-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      .page-title {
+        font-size: 2rem;
+        letter-spacing: -0.5px;
+      }
+
+      .page-subtitle {
+        font-size: 1rem;
+        margin-bottom: 40px;
+      }
+
+      .card {
+        margin-bottom: 30px;
+        border-radius: 20px;
+      }
+
+      .card-header {
+        padding: 24px 24px;
+      }
+
+      .card-content {
+        padding: 20px 24px 28px 24px;
+        gap: 10px;
+      }
+
+      .card-header-title {
+        font-size: 1.3rem;
+        gap: 14px;
+      }
+
+      .header-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+      }
+
+      .header-icon .material-icons-round {
+        font-size: 26px;
+      }
+
+      .tag {
+        font-size: 0.9rem;
+        padding: 11px 18px;
+      }
+
+      .tag .material-icons-round {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page-title {
+        font-size: 1.6rem;
+      }
+
+      .card-header-title {
+        font-size: 1.1rem;
+      }
+
+      .tag {
+        font-size: 0.85rem;
+        padding: 10px 16px;
+      }
+    }
+
+    /* Footer con mejor estilo */
+    .footer {
+      text-align: center;
+      padding: 50px 20px 30px 20px;
+      color: #64748b;
+      font-size: 0.95rem;
+      font-weight: 500;
+      animation: fadeInUp 0.8s ease 0.5s backwards;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGO -->
+  <div class="logo-container">
+    <img src="logo.png" alt="Logo Banco General">
+  </div>
+
+  <div class="container">
+    <h1 class="page-title">Arquitectura de Tecnología</h1>
+    <p class="page-subtitle">Infraestructura completa de sistemas del Banco General de Panamá</p>
+    
+    <!-- CAPA 1 -->
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title">
+          <div class="header-icon">
+            <span class="material-icons-round">groups</span>
+          </div>
+          Capa de Usuarios (Front-End / Usuarios Finales)
+        </h2>
+      </header>
+      <div class="card-content">
+        <span class="tag"><span class="material-icons-round">smartphone</span>Clientes digitales</span>
+        <span class="tag"><span class="material-icons-round">language</span>Usuarios banca en línea y móvil</span>
+        <span class="tag"><span class="material-icons-round">account_balance</span>Cajeros</span>
+        <span class="tag"><span class="material-icons-round">assignment_ind</span>Oficiales de operaciones</span>
+        <span class="tag"><span class="material-icons-round">storefront</span>Personal de sucursales</span>
+        <span class="tag"><span class="material-icons-round">badge</span>Gerencia</span>
+        <span class="tag"><span class="material-icons-round">payments</span>Finanzas</span>
+        <span class="tag"><span class="material-icons-round">calculate</span>Contabilidad</span>
+        <span class="tag"><span class="material-icons-round">group</span>Recursos humanos</span>
+        <span class="tag"><span class="material-icons-round">engineering</span>Soporte técnico</span>
+        <span class="tag"><span class="material-icons-round">security</span>Seguridad informática</span>
+      </div>
+    </div>
+
+    <!-- CAPA 2 -->
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title">
+          <div class="header-icon">
+            <span class="material-icons-round">apps</span>
+          </div>
+          Capa de Aplicaciones (Software Principal)
+        </h2>
+      </header>
+      <div class="card-content">
+        <span class="tag"><span class="material-icons-round">account_balance_wallet</span>Core Bancario</span>
+        <span class="tag"><span class="material-icons-round">calculate</span>Sistema Contable y Financiero</span>
+        <span class="tag"><span class="material-icons-round">people</span>RRHH</span>
+        <span class="tag"><span class="material-icons-round">analytics</span>Plataforma de Riesgos</span>
+        <span class="tag"><span class="material-icons-round">smart_toy</span>RPA</span>
+        <span class="tag"><span class="material-icons-round">language</span>Banca en línea</span>
+        <span class="tag"><span class="material-icons-round">smartphone</span>App Móvil</span>
+        <span class="tag"><span class="material-icons-round">payments</span>Plataforma de pagos</span>
+        <span class="tag"><span class="material-icons-round">widgets</span>Portal transaccional</span>
+        <span class="tag"><span class="material-icons-round">hub</span>CRM</span>
+        <span class="tag"><span class="material-icons-round">chat</span>Teams / Zoom / Slack</span>
+        <span class="tag"><span class="material-icons-round">shield</span>Antivirus corporativo</span>
+        <span class="tag"><span class="material-icons-round">visibility</span>Herramientas de monitoreo</span>
+        <span class="tag"><span class="material-icons-round">security</span>Firewall</span>
+        <span class="tag"><span class="material-icons-round">vpn_lock</span>VPN</span>
+      </div>
+    </div>
+
+    <!-- CAPA 3 -->
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title">
+          <div class="header-icon">
+            <span class="material-icons-round">sync_alt</span>
+          </div>
+          Capa de Servicios (Intermediación)
+        </h2>
+      </header>
+      <div class="card-content">
+        <span class="tag"><span class="material-icons-round">fingerprint</span>Autenticación</span>
+        <span class="tag"><span class="material-icons-round">api</span>API / Integraciones</span>
+        <span class="tag"><span class="material-icons-round">storage</span>Bases de datos</span>
+        <span class="tag"><span class="material-icons-round">device_hub</span>Middleware</span>
+        <span class="tag"><span class="material-icons-round">visibility</span>Servicios de monitoreo</span>
+        <span class="tag"><span class="material-icons-round">sms</span>Mensajería</span>
+        <span class="tag"><span class="material-icons-round">restore</span>Respaldo y recuperación</span>
+        <span class="tag"><span class="material-icons-round">article</span>Logs / SIEM</span>
+      </div>
+    </div>
+
+    <!-- CAPA 4 -->
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title">
+          <div class="header-icon">
+            <span class="material-icons-round">dns</span>
+          </div>
+          Capa de Infraestructura (On-Premise)
+        </h2>
+      </header>
+      <div class="card-content">
+        <span class="tag"><span class="material-icons-round">cloud_done</span>Servidores virtualizados</span>
+        <span class="tag"><span class="material-icons-round">precision_manufacturing</span>VMware</span>
+        <span class="tag"><span class="material-icons-round">verified</span>Alta disponibilidad</span>
+        <span class="tag"><span class="material-icons-round">dataset</span>SAN / NAS</span>
+        <span class="tag"><span class="material-icons-round">lan</span>LAN / WAN</span>
+        <span class="tag"><span class="material-icons-round">storefront</span>50+ sucursales</span>
+        <span class="tag"><span class="material-icons-round">alt_route</span>MPLS</span>
+        <span class="tag"><span class="material-icons-round">security</span>Firewalls perimetrales</span>
+        <span class="tag"><span class="material-icons-round">location_city</span>Data Center principal</span>
+        <span class="tag"><span class="material-icons-round">backup</span>DRP</span>
+        <span class="tag"><span class="material-icons-round">electrical_services</span>UPS y climatización</span>
+      </div>
+    </div>
+
+    <!-- CAPA 5 -->
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title">
+          <div class="header-icon">
+            <span class="material-icons-round">cloud_queue</span>
+          </div>
+          Capa de Infraestructura en Nube (Híbrida)
+        </h2>
+      </header>
+      <div class="card-content">
+        <span class="tag"><span class="material-icons-round">cloud_sync</span>VMware Cloud</span>
+        <span class="tag"><span class="material-icons-round">data_object</span>Azure Stack</span>
+        <span class="tag"><span class="material-icons-round">sync</span>Backup replicado</span>
+        <span class="tag"><span class="material-icons-round">cloud</span>AWS</span>
+        <span class="tag"><span class="material-icons-round">cloud</span>Azure</span>
+        <span class="tag"><span class="material-icons-round">cloud</span>Google Cloud</span>
+        <span class="tag"><span class="material-icons-round">integration_instructions</span>Docker</span>
+        <span class="tag"><span class="material-icons-round">memory</span>Kubernetes</span>
+        <span class="tag"><span class="material-icons-round">vpn_lock</span>VPN site-to-site</span>
+        <span class="tag"><span class="material-icons-round">cable</span>Enlaces dedicados</span>
+        <span class="tag"><span class="material-icons-round">compare_arrows</span>Balanceadores de carga</span>
+      </div>
+    </div>
+
+    <!-- CAPA 6 -->
+    <div class="card">
+      <header class="card-header">
+        <h2 class="card-header-title">
+          <div class="header-icon">
+            <span class="material-icons-round">shield</span>
+          </div>
+          Seguridad y Gobernanza (Transversal)
+        </h2>
+      </header>
+      <div class="card-content">
+        <span class="tag"><span class="material-icons-round">article</span>SIEM</span>
+        <span class="tag"><span class="material-icons-round">security</span>Firewalls</span>
+        <span class="tag"><span class="material-icons-round">warning</span>IDS / IPS</span>
+        <span class="tag"><span class="material-icons-round">account_tree</span>COBIT</span>
+        <span class="tag"><span class="material-icons-round">support_agent</span>ITIL</span>
+        <span class="tag"><span class="material-icons-round">verified_user</span>ISO 27001</span>
+        <span class="tag"><span class="material-icons-round">gavel</span>Normativas bancarias</span>
+        <span class="tag"><span class="material-icons-round">speed</span>Gestión de riesgos</span>
+        <span class="tag"><span class="material-icons-round">fact_check</span>Auditoría interna</span>
+        <span class="tag"><span class="material-icons-round">policy</span>Políticas y controles</span>
+        <span class="tag"><span class="material-icons-round">school</span>Capacitación digital</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Banco General de Panamá · Arquitectura de Tecnología de la Información</p>
+  </div>
+
+</body>
+</html>
